@@ -1,0 +1,26 @@
+<h1>Tic-Tac-Toe</h1>
+
+<div data-controller="tic-tac-toe" class="board">
+  <% 3.times do |row| %>
+    <div class="row">
+      <% 3.times do |col| %>
+        <div 
+          data-action="click-&gt;tic-tac-toe#play" 
+          data-tic-tac-toe-cell-value="<%= row*3+col %>" 
+          class="cell">
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="controls">
+    <label>Opponent:
+      <select data-tic-tac-toe-target="mode">
+        <option value="pvp">Human vs Human</option>
+        <option value="easy">AI Easy</option>
+        <option value="medium">AI Medium</option>
+      </select>
+    </label>
+    <button data-action="click-&gt;tic-tac-toe#reset">Reset</button>
+  </div>
+</div>
